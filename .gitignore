@@ -8,3 +8,4 @@ __pycache__/
 .vscode/
 vector_store/
 data/raw/
+data/processed/
