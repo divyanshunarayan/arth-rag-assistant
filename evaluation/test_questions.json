@@ -1,0 +1,309 @@
+[
+  {
+    "question": "What is the minimum FD deposit?",
+    "source": "sample_1.pdf",
+    "evidence": [
+      "minimum deposit of ₹1,000"
+    ],
+    "must_include": [
+      "1,000"
+    ],
+    "answerable": true
+  },
+  {
+    "question": "What FD rate do senior citizens get for 1 year?",
+    "source": "sample_1.pdf",
+    "evidence": [
+      "1 year to less than 2 years",
+      "8.00%"
+    ],
+    "must_include": [
+      "8.00%|8%"
+    ],
+    "answerable": true
+  },
+  {
+    "question": "What penalty applies if I break my FD early?",
+    "source": "sample_1.pdf",
+    "evidence": [
+      "premature penalty",
+      "1.00%"
+    ],
+    "must_include": [
+      "1.00%|1%"
+    ],
+    "answerable": true
+  },
+  {
+    "question": "Above what yearly interest is TDS deducted on deposits?",
+    "source": "sample_1.pdf",
+    "evidence": [
+      "tds threshold",
+      "₹40,000"
+    ],
+    "must_include": [
+      "40,000",
+      "50,000"
+    ],
+    "answerable": true
+  },
+  {
+    "question": "What is the smallest SIP I can start?",
+    "source": "sample_1.pdf",
+    "evidence": [
+      "₹100 per month"
+    ],
+    "must_include": [
+      "100"
+    ],
+    "answerable": true
+  },
+  {
+    "question": "What is the daily UPI limit?",
+    "source": "sample_2.pdf",
+    "evidence": [
+      "standard daily upi limit",
+      "₹1,00,000"
+    ],
+    "must_include": [
+      "1,00,000"
+    ],
+    "answerable": true
+  },
+  {
+    "question": "How much can I send by UPI just after resetting my PIN?",
+    "source": "sample_2.pdf",
+    "evidence": [
+      "cooling period",
+      "₹5,000"
+    ],
+    "must_include": [
+      "5,000",
+      "24"
+    ],
+    "answerable": true
+  },
+  {
+    "question": "How long before a failed UPI payment is returned to me?",
+    "source": "sample_2.pdf",
+    "evidence": [
+      "t+2 business days"
+    ],
+    "must_include": [
+      "T+2|2 business days"
+    ],
+    "answerable": true
+  },
+  {
+    "question": "How many days do I have to dispute a wrong merchant debit?",
+    "source": "sample_2.pdf",
+    "evidence": [
+      "within 3 calendar days",
+      "dispute"
+    ],
+    "must_include": [
+      "3"
+    ],
+    "answerable": true
+  },
+  {
+    "question": "What is the annual fee of the Neo credit card?",
+    "source": "sample_3.pdf",
+    "evidence": [
+      "lifetime free",
+      "neo"
+    ],
+    "must_include": [
+      "free|zero"
+    ],
+    "answerable": true
+  },
+  {
+    "question": "What is the Luxe card annual fee and when is it waived?",
+    "source": "sample_3.pdf",
+    "evidence": [
+      "₹999",
+      "₹1,20,000"
+    ],
+    "must_include": [
+      "999",
+      "1,20,000"
+    ],
+    "answerable": true
+  },
+  {
+    "question": "What interest is charged on unpaid credit card balances?",
+    "source": "sample_3.pdf",
+    "evidence": [
+      "3.49% per month"
+    ],
+    "must_include": [
+      "3.49%"
+    ],
+    "answerable": true
+  },
+  {
+    "question": "How is the minimum amount due calculated on a credit card?",
+    "source": "sample_3.pdf",
+    "evidence": [
+      "5% of the total outstanding",
+      "₹250"
+    ],
+    "must_include": [
+      "5%",
+      "250"
+    ],
+    "answerable": true
+  },
+  {
+    "question": "Do I need to keep a minimum balance in the savings account?",
+    "source": "sample_4.pdf",
+    "evidence": [
+      "zero minimum balance"
+    ],
+    "must_include": [
+      "zero|no minimum"
+    ],
+    "answerable": true
+  },
+  {
+    "question": "What savings interest do I earn on balances up to one lakh?",
+    "source": "sample_4.pdf",
+    "evidence": [
+      "up to ₹1,00,000",
+      "3.50%"
+    ],
+    "must_include": [
+      "3.50%|3.5%"
+    ],
+    "answerable": true
+  },
+  {
+    "question": "How many free ATM withdrawals do I get at partner ATMs?",
+    "source": "sample_4.pdf",
+    "evidence": [
+      "5 free cash withdrawals"
+    ],
+    "must_include": [
+      "5|five"
+    ],
+    "answerable": true
+  },
+  {
+    "question": "What is the minimum salary needed for a personal loan?",
+    "source": "sample_5.pdf",
+    "evidence": [
+      "₹25,000",
+      "salary"
+    ],
+    "must_include": [
+      "25,000"
+    ],
+    "answerable": true
+  },
+  {
+    "question": "What is the processing fee on a personal loan?",
+    "source": "sample_5.pdf",
+    "evidence": [
+      "1.5% of"
+    ],
+    "must_include": [
+      "1.5%"
+    ],
+    "answerable": true
+  },
+  {
+    "question": "What is charged if my EMI mandate bounces?",
+    "source": "sample_5.pdf",
+    "evidence": [
+      "bounce",
+      "₹500"
+    ],
+    "must_include": [
+      "500"
+    ],
+    "answerable": true
+  },
+  {
+    "question": "What do I pay to close my personal loan after 18 months?",
+    "source": "sample_5.pdf",
+    "evidence": [
+      "foreclosure",
+      "3.0%"
+    ],
+    "must_include": [
+      "3%|3.0%",
+      "GST"
+    ],
+    "answerable": true
+  },
+  {
+    "question": "Which documents are accepted for KYC?",
+    "source": "sample_6.pdf",
+    "evidence": [
+      "officially valid documents",
+      "aadhaar"
+    ],
+    "must_include": [
+      "Aadhaar",
+      "Passport",
+      "Voter"
+    ],
+    "answerable": true
+  },
+  {
+    "question": "When are Video KYC agents available?",
+    "source": "sample_6.pdf",
+    "evidence": [
+      "9:00 am to 8:00 pm"
+    ],
+    "must_include": [
+      "9",
+      "8",
+      "Saturday"
+    ],
+    "answerable": true
+  },
+  {
+    "question": "After how long does an account become dormant?",
+    "source": "sample_6.pdf",
+    "evidence": [
+      "24 continuous months"
+    ],
+    "must_include": [
+      "24"
+    ],
+    "answerable": true
+  },
+  {
+    "question": "Within how many days must I report fraud to pay nothing?",
+    "source": "sample_6.pdf",
+    "evidence": [
+      "within 3 calendar days",
+      "zero liability"
+    ],
+    "must_include": [
+      "3"
+    ],
+    "answerable": true
+  },
+  {
+    "question": "Can I trade Bitcoin on FinBase?",
+    "source": null,
+    "evidence": [
+      "cryptocurrency"
+    ],
+    "must_include": [
+      "not"
+    ],
+    "answerable": true
+  },
+  {
+    "question": "Does FinBase offer a 30-year home loan?",
+    "answerable": false
+  },
+  {
+    "question": "What is the premium for FinBase car insurance?",
+    "answerable": false
+  }
+]

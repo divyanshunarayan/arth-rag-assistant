@@ -14,8 +14,12 @@ STOPWORDS = set(
 
 
 def expand(text):
-    """Spell out abbreviations that customers commonly type."""
-    return re.sub(r"\bFDs?\b", "Fixed Deposit", text, flags=re.IGNORECASE)
+    """Add the policy's wording to the way customers usually ask."""
+    text = re.sub(r"\bFDs?\b", "Fixed Deposit", text, flags=re.IGNORECASE)
+    closing = re.search(r"\b(clos\w+|pay(ing)? off|repay\w* early)\b", text, re.IGNORECASE)
+    if closing and re.search(r"\bloan\b", text, re.IGNORECASE):
+        text += " (foreclosure charge)"
+    return text
 
 
 def tokenize(text):
