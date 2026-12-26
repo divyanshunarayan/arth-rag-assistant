@@ -94,7 +94,9 @@ class Assistant:
         # Citations come from our own metadata, never from the model's text
         sources = []
         for n in reply.get("used", []):
-            if isinstance(n, int) and 1 <= n <= len(hits):
+            digits = re.sub(r"\D", "", str(n))  # accepts 1, "1" or "[1]"
+            n = int(digits) if digits else 0
+            if 1 <= n <= len(hits):
                 meta = hits[n - 1]["metadata"]
                 source = {
                     "document": meta["source"],

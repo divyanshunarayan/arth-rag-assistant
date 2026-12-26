@@ -2,7 +2,7 @@
   "What is the minimum FD deposit?": {
     "correct": true,
     "cited": true,
-    "answer": "FinBase offers digital Fixed Deposits starting with a minimum deposit of ₹1,000 per booking.",
+    "answer": "FinBase offers digital Fixed Deposits starting with a minimum deposit of ₹1,000 up to ₹50,00,000 per booking.",
     "grounded": true,
     "sources": [
       {
@@ -16,7 +16,7 @@
   "What FD rate do senior citizens get for 1 year?": {
     "correct": true,
     "cited": true,
-    "answer": "Senior citizens (aged 60 and above) receive an extra 0.50% p.a. over the regular rate of 7.50% p.a., earning an effective rate of 8.00% p.a. on a 1-year (1 to less than 2 years) Fixed Deposit.",
+    "answer": "Senior citizens (aged 60 and above) receive an extra 0.50% p.a. over the regular rate of 7.50% p.a., earning an effective rate of 8.00% p.a. on a 1 to 2-year FD.",
     "grounded": true,
     "sources": [
       {
@@ -36,7 +36,7 @@
   "What penalty applies if I break my FD early?": {
     "correct": true,
     "cited": true,
-    "answer": "A penalty of 1.00% is deducted from the contracted interest rate (or applicable interest rate) for the period the Fixed Deposit actually remained open or ran. Additionally, if the Fixed Deposit is closed prematurely within 7 days from the booking date, zero interest is payable under RBI regulations.",
+    "answer": "A penalty of 1.00% is deducted from the applicable interest rate for the period the deposit actually ran (or contracted interest rate applicable for the period the FD actually remained open). If the Fixed Deposit is closed prematurely within 7 days from the booking date, zero interest is payable.",
     "grounded": true,
     "sources": [
       {
@@ -56,7 +56,7 @@
   "Above what yearly interest is TDS deducted on deposits?": {
     "correct": true,
     "cited": true,
-    "answer": "TDS is deducted if the total annual interest income across all deposits exceeds ₹40,000 in a financial year (₹50,000 for senior citizens).",
+    "answer": "TDS is deducted at 10% if the total annual interest income across all deposits exceeds ₹40,000 in a financial year (₹50,000 for senior citizens).",
     "grounded": true,
     "sources": [
       {
@@ -88,16 +88,41 @@
     ]
   },
   "What is the daily UPI limit?": {
-    "correct": false,
-    "cited": false,
-    "answer": "I couldn't find that information in the FinBase knowledge base. Please contact FinBase customer support.",
-    "grounded": false,
-    "sources": []
+    "correct": true,
+    "cited": true,
+    "answer": "The standard daily UPI limit is up to ₹1,00,000 per calendar day across peer-to-peer (P2P) transfers, or a maximum of 20 outbound transactions per rolling 24-hour window. Additionally, whenever a customer links a new bank account or resets their UPI PIN, outward UPI payments are restricted to a maximum cumulative limit of ₹5,000 for the initial 24 hours (security cooling period) before the full ₹1,00,000 daily limit automatically unlocks exactly 24 hours after PIN registration/reset.",
+    "grounded": true,
+    "sources": [
+      {
+        "document": "sample_2.pdf",
+        "section": "Section 1: UPI Limits and 24-Hour Security Cooling Period",
+        "page_start": 1,
+        "page_end": 1
+      },
+      {
+        "document": "sample_4.pdf",
+        "section": "Section 23: Digital Savings Account FAQ Directory (Items 1 - 100)",
+        "page_start": 10,
+        "page_end": 10
+      },
+      {
+        "document": "sample_2.pdf",
+        "section": "Section 23: Payments & UPI FAQ Directory (Items 1 - 100)",
+        "page_start": 9,
+        "page_end": 9
+      },
+      {
+        "document": "sample_4.pdf",
+        "section": "Section 3: Electronic Fund Transfer Limits & Charges",
+        "page_start": 2,
+        "page_end": 2
+      }
+    ]
   },
   "How much can I send by UPI just after resetting my PIN?": {
     "correct": true,
     "cited": true,
-    "answer": "During the first 24 hours after resetting your UPI PIN, outward UPI payments are restricted to a maximum cumulative limit of ₹5,000 under a security cooling period.",
+    "answer": "During the first 24 hours after resetting your UPI PIN, outward UPI payments are restricted to a maximum cumulative limit of ₹5,000 due to the security cooling period.",
     "grounded": true,
     "sources": [
       {
@@ -131,7 +156,7 @@
   "How many days do I have to dispute a wrong merchant debit?": {
     "correct": true,
     "cited": true,
-    "answer": "You have 3 calendar days from the transaction occurrence to dispute unauthorized, double, or incorrect merchant debits through the FinBase App under 'Transaction Details -> Report Issue'.",
+    "answer": "You have 3 calendar days of transaction occurrence to dispute unauthorized, double, or incorrect merchant debits through the FinBase App under 'Transaction Details -> Report Issue'.",
     "grounded": true,
     "sources": [
       {
@@ -151,7 +176,7 @@
   "What is the annual fee of the Neo credit card?": {
     "correct": true,
     "cited": true,
-    "answer": "The FinBase Neo Credit Card is Lifetime Free with zero joining fee and zero annual fee forever.",
+    "answer": "The FinBase Neo Credit Card is Lifetime Free with a joining and annual fee of ₹0 (zero joining fee, zero annual fee forever).",
     "grounded": true,
     "sources": [
       {
@@ -195,11 +220,24 @@
     ]
   },
   "What interest is charged on unpaid credit card balances?": {
-    "correct": false,
-    "cited": false,
-    "answer": "I couldn't find that information in the FinBase knowledge base. Please contact FinBase customer support.",
-    "grounded": false,
-    "sources": []
+    "correct": true,
+    "cited": true,
+    "answer": "Finance charges are levied at 3.49% per month (effective 41.88% per annum) on the unpaid balance, calculated from the transaction date until full realization. This is applicable to Neo, Luxe, and Metal cardholders under the standard agreement.",
+    "grounded": true,
+    "sources": [
+      {
+        "document": "sample_3.pdf",
+        "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
+        "page_start": 10,
+        "page_end": 10
+      },
+      {
+        "document": "sample_3.pdf",
+        "section": "Section 3: Billing Cycle, Grace Period, and Minimum Amount Due (MAD)",
+        "page_start": 2,
+        "page_end": 2
+      }
+    ]
   },
   "How is the minimum amount due calculated on a credit card?": {
     "correct": true,
@@ -224,7 +262,7 @@
   "Do I need to keep a minimum balance in the savings account?": {
     "correct": true,
     "cited": true,
-    "answer": "No, the FinBase Digital Savings Account is a 100% zero-balance account with no Minimum Average Balance (MAB) requirement and zero penalty for maintaining a zero balance.",
+    "answer": "No, the FinBase Digital Savings Account operates on a 100% zero-balance structure with no Minimum Average Balance (MAB) requirement and zero penalty fees or account maintenance charges for maintaining a low or zero balance.",
     "grounded": true,
     "sources": [
       {
@@ -244,7 +282,7 @@
   "What savings interest do I earn on balances up to one lakh?": {
     "correct": true,
     "cited": true,
-    "answer": "Balances up to ₹1,00,000 earn an annual interest rate of 3.50% p.a., calculated on the daily ledger closing balance.",
+    "answer": "Balances up to ₹1,00,000 earn 3.50% p.a., calculated on the daily ledger closing balance. Interest is calculated on daily end-of-day balances and credited quarterly on March 31, June 30, September 30, and December 31.",
     "grounded": true,
     "sources": [
       {
@@ -258,20 +296,45 @@
         "section": "Section 2: Tiered Savings Account Interest Rate Slabs",
         "page_start": 1,
         "page_end": 2
+      },
+      {
+        "document": "sample_4.pdf",
+        "section": "Section 23: Digital Savings Account FAQ Directory (Items 1 - 100)",
+        "page_start": 10,
+        "page_end": 10
       }
     ]
   },
   "How many free ATM withdrawals do I get at partner ATMs?": {
-    "correct": false,
-    "cited": false,
-    "answer": "I couldn't find that information in the FinBase knowledge base. Please contact FinBase customer support.",
-    "grounded": false,
-    "sources": []
+    "correct": true,
+    "cited": true,
+    "answer": "You receive 5 free cash withdrawals per calendar month at FinBase partner ATMs.",
+    "grounded": true,
+    "sources": [
+      {
+        "document": "sample_4.pdf",
+        "section": "Section 23: Digital Savings Account FAQ Directory (Items 1 - 100)",
+        "page_start": 9,
+        "page_end": 9
+      },
+      {
+        "document": "sample_4.pdf",
+        "section": "Section 3: Electronic Fund Transfer Limits & Charges",
+        "page_start": 2,
+        "page_end": 2
+      },
+      {
+        "document": "sample_4.pdf",
+        "section": "Section 21: Master Schedule of Savings Account Charges",
+        "page_start": 8,
+        "page_end": 9
+      }
+    ]
   },
   "What is the minimum salary needed for a personal loan?": {
     "correct": true,
     "cited": true,
-    "answer": "Salaried applicants must have a minimum net monthly in-hand salary of ₹25,000 credited directly to their bank account (via bank transfer such as IMPS/NEFT/RTGS; cash or bearer cheque salary disbursements are strictly inadmissible), along with a minimum continuous employment of 6 months with the current employer and a minimum of 12 months total verifiable work experience.",
+    "answer": "Salaried applicants must have a minimum net monthly in-hand salary of ₹25,000 credited directly to their bank account via bank transfer (IMPS/NEFT/RTGS). Cash or bearer cheque salary disbursements are strictly inadmissible.",
     "grounded": true,
     "sources": [
       {
@@ -289,16 +352,35 @@
     ]
   },
   "What is the processing fee on a personal loan?": {
-    "correct": false,
-    "cited": false,
-    "answer": "I couldn't find that information in the FinBase knowledge base. Please contact FinBase customer support.",
-    "grounded": false,
-    "sources": []
+    "correct": true,
+    "cited": true,
+    "answer": "The processing fee is 1.5% of the sanctioned loan amount (or gross sanctioned loan amount), subject to a minimum of ₹1,000 and a maximum of ₹15,000, plus 18% GST which is applicable over and above the processing fee. For retail borrowers under loan tier code PL-03, it applies under Section 4.2, with any deviation requiring approval from the Risk Level 2 Underwriting Manager.",
+    "grounded": true,
+    "sources": [
+      {
+        "document": "sample_5.pdf",
+        "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
+        "page_start": 11,
+        "page_end": 11
+      },
+      {
+        "document": "sample_5.pdf",
+        "section": "Section 4: Interest Rate Mechanics & Processing Fees",
+        "page_start": 2,
+        "page_end": 2
+      },
+      {
+        "document": "sample_5.pdf",
+        "section": "Section 21: Master Schedule of Personal Loan Fees and Charges",
+        "page_start": 9,
+        "page_end": 9
+      }
+    ]
   },
   "What is charged if my EMI mandate bounces?": {
     "correct": true,
     "cited": true,
-    "answer": "An EMI mandate bounce incurs a bounce charge of ₹500 + 18% GST (or ₹500 + GST) per bounce occurrence, along with penal interest of 2% per month (24% per annum) calculated on the overdue EMI amount from the due date until the actual realization date.",
+    "answer": "An EMI mandate bounce attracts a bounce charge of ₹500 + 18% GST per bounce occurrence, along with penal interest of 2% per month (24% per annum) calculated on the overdue EMI amount from the due date to the actual realization date.",
     "grounded": true,
     "sources": [
       {
@@ -324,7 +406,7 @@
   "What do I pay to close my personal loan after 18 months?": {
     "correct": true,
     "cited": true,
-    "answer": "If you close your personal loan in 18 months (prior to completing 24 months), the applicable foreclosure charge is 3% of the outstanding principal balance plus 18% GST. This applies to retail borrowers under loan tier code PL-02.",
+    "answer": "If you close your personal loan in 18 months (prior to completing 24 months), the applicable foreclosure charge is 3% of the outstanding principal balance plus 18% GST.",
     "grounded": true,
     "sources": [
       {
@@ -370,7 +452,7 @@
   "When are Video KYC agents available?": {
     "correct": true,
     "cited": true,
-    "answer": "Video KYC agents are available Monday through Saturday from 9:00 AM to 8:00 PM IST (excluding national holidays / closed on national holidays).",
+    "answer": "Video KYC agents are available Monday through Saturday from 9:00 AM to 8:00 PM IST (excluding national holidays).",
     "grounded": true,
     "sources": [
       {
@@ -390,7 +472,7 @@
   "After how long does an account become dormant?": {
     "correct": true,
     "cited": true,
-    "answer": "An account automatically transitions to Dormant status if no customer transactions occur for 24 continuous months.",
+    "answer": "An account automatically transitions to Dormant status if no customer-initiated financial transactions occur for 24 continuous months.",
     "grounded": true,
     "sources": [
       {
@@ -408,11 +490,24 @@
     ]
   },
   "Within how many days must I report fraud to pay nothing?": {
-    "correct": false,
-    "cited": false,
-    "answer": "I couldn't find that information in the FinBase knowledge base. Please contact FinBase customer support.",
-    "grounded": false,
-    "sources": []
+    "correct": true,
+    "cited": true,
+    "answer": "Customers have Zero Liability (100% refund) if third-party electronic fraud is reported within 3 calendar days of receiving the transaction alert. Zero Liability also applies when unauthorized fraud occurs due to contributory negligence, fraud, or deficiency on the part of FinBase.",
+    "grounded": true,
+    "sources": [
+      {
+        "document": "sample_6.pdf",
+        "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
+        "page_start": 8,
+        "page_end": 9
+      },
+      {
+        "document": "sample_6.pdf",
+        "section": "Section 5: Electronic Fraud & Zero Liability Policy",
+        "page_start": 2,
+        "page_end": 2
+      }
+    ]
   },
   "Can I trade Bitcoin on FinBase?": {
     "correct": true,
