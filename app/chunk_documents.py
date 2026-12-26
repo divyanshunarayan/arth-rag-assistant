@@ -1,89 +1,71 @@
-
 import json
+import re
 from pathlib import Path
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
+ROOT = Path(__file__).resolve().parent.parent
+INPUT_FILE = ROOT / "data" / "processed" / "documents.json"
+OUTPUT_FILE = ROOT / "data" / "processed" / "chunks.json"
 
-# Project paths
-INPUT_FILE = Path("data/processed/documents.json")
-OUTPUT_FILE = Path("data/processed/chunks.json")
+SECTION = re.compile(r"^Section (\d+|[A-Z]+-EXT-\d+):")
+FAQ = re.compile(r"^Q\d{3}:")
 
-# Initial chunking configuration
-CHUNK_SIZE = 1000
-CHUNK_OVERLAP = 150
-
-
-def load_documents():
-    """Load page-level documents from JSON."""
-
-    with open(INPUT_FILE, "r", encoding="utf-8") as file:
-        return json.load(file)
+splitter = RecursiveCharacterTextSplitter(chunk_size=800, chunk_overlap=120)
 
 
-def create_chunks(documents):
-    """Split page-level documents into smaller chunks."""
+def split_into_blocks(pages):
+    """Group lines into one block per section or FAQ, even across pages."""
+    blocks, block, section = [], None, "Document Overview"
+    for page in pages:
+        meta = page["metadata"]
+        for line in page["text"].split("\n"):
+            if line.startswith("• [Section"):   # table of contents
+                continue
+            if SECTION.match(line):
+                section, block = line, None
+            elif FAQ.match(line):
+                block = None
+            if block is None or block["source"] != meta["source"]:
+                block = {"source": meta["source"], "category": meta["category"],
+                         "page_start": meta["page"], "page_end": meta["page"],
+                         "section": section, "lines": []}
+                blocks.append(block)
+            block["lines"].append(line)
+            block["page_end"] = meta["page"]
+    return blocks
 
-    splitter = RecursiveCharacterTextSplitter(
-        chunk_size=CHUNK_SIZE,
-        chunk_overlap=CHUNK_OVERLAP,
-        separators=["\n\n", "\n", " ", ""],
-        length_function=len,
-    )
 
-    chunks = []
+def faq_key(text):
+    """Same question and answer = same key, ignoring numbering and codes."""
+    text = " ".join(text.split()).split("[Reference")[0]
+    text = re.sub(r"^Q\d{3}:\s*", "", text)
+    return re.sub(r"\([^()]*\d+\)", "", text).lower()
 
-    for document in documents:
 
-        text = document["text"]
-        metadata = document["metadata"]
-
-        text_chunks = splitter.split_text(text)
-
-        for chunk_index, chunk_text in enumerate(text_chunks):
-
-            chunk = {
-                "id": (
-                    f"{Path(metadata['source']).stem}"
-                    f"_p{metadata['page']}"
-                    f"_c{chunk_index}"
-                ),
-                "text": chunk_text,
-                "metadata": {
-                    **metadata,
-                    "chunk_index": chunk_index,
-                },
-            }
-
-            chunks.append(chunk)
-
-    return chunks
+def create_chunks(blocks):
+    chunks, seen, skipped = [], set(), 0
+    for block in blocks:
+        text = "\n".join(block.pop("lines")).strip()
+        if FAQ.match(text):
+            key = (block["source"], faq_key(text))
+            if key in seen:
+                skipped += 1
+                continue
+            seen.add(key)
+        for piece in splitter.split_text(text):
+            if not piece.startswith(block["section"]):
+                piece = f"{block['section']}\n{piece}"
+            chunks.append({"id": f"chunk_{len(chunks):04d}", "text": piece,
+                           "metadata": dict(block)})
+    return chunks, skipped
 
 
 def main():
-
-    documents = load_documents()
-    chunks = create_chunks(documents)
-
-    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
-
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
-        json.dump(chunks, file, ensure_ascii=False, indent=2)
-
-    chunk_lengths = [len(chunk["text"]) for chunk in chunks]
-
-    print("\nChunking completed!")
-    print("Pages processed:", len(documents))
+    pages = json.loads(INPUT_FILE.read_text(encoding="utf-8"))
+    chunks, skipped = create_chunks(split_into_blocks(pages))
+    OUTPUT_FILE.write_text(json.dumps(chunks, ensure_ascii=False, indent=2), encoding="utf-8")
     print("Total chunks:", len(chunks))
-    print("Average chunk length:", round(sum(chunk_lengths) / len(chunk_lengths)))
-    print("Shortest chunk:", min(chunk_lengths))
-    print("Longest chunk:", max(chunk_lengths))
-    print("Saved to:", OUTPUT_FILE)
-
-    print("\nFirst chunk preview:\n")
-    print(chunks[0]["text"])
-
-    print("\nFirst chunk metadata:")
-    print(chunks[0]["metadata"])
+    print("Duplicate FAQs skipped:", skipped)
 
 
 if __name__ == "__main__":
