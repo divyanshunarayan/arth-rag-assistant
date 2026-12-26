@@ -1,6 +1,9 @@
 import json
 import os
+import re
 import time
+
+import httpx
 
 from dotenv import load_dotenv
 from google import genai
@@ -34,7 +37,10 @@ Reply as JSON: {{"found": true or false, "answer": "...", "used": [passage numbe
 class Assistant:
     def __init__(self):
         self.retriever = Retriever()
-        self.client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+        self.client = genai.Client(
+            api_key=os.environ["GEMINI_API_KEY"],
+            http_options=types.HttpOptions(timeout=30_000),  # milliseconds
+        )
 
     def _generate(self, system, prompt, **options):
         config = types.GenerateContentConfig(system_instruction=system, **options)
@@ -52,6 +58,9 @@ class Assistant:
                     last_error = error
                     print(f"{model} unavailable ({error.code}), retrying...")
                     time.sleep(2 * (attempt + 1))
+                except httpx.TimeoutException as error:
+                    last_error = error
+                    print(f"{model} timed out, trying again...")
         raise last_error
 
     def standalone_question(self, question, history):
@@ -72,11 +81,13 @@ class Assistant:
             f"[{n}] ({h['metadata']['source']})\n{h['text']}"
             for n, h in enumerate(hits, start=1)
         )
-        reply = json.loads(self._generate(
+        raw = self._generate(
             ANSWER_RULES,
             f"Context:\n{context}\n\nQuestion: {query}",
             response_mime_type="application/json",
-        ))
+        )
+        match = re.search(r"\{.*\}", raw, re.DOTALL)  # ignore any extra text
+        reply = json.loads(match.group()) if match else {"found": False}
         if not reply.get("found"):
             return {"answer": NOT_FOUND, "grounded": False, "sources": []}
 
