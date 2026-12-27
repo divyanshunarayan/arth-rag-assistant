@@ -36,7 +36,7 @@
   "What penalty applies if I break my FD early?": {
     "correct": true,
     "cited": true,
-    "answer": "A penalty of 1.00% is deducted from the applicable interest rate for the period the deposit actually ran (or contracted interest rate applicable for the period the FD actually remained open). If the Fixed Deposit is closed prematurely within 7 days from the booking date, zero interest is payable.",
+    "answer": "A penalty of 1.00% is deducted from the applicable interest rate (or contracted interest rate) for the period the Fixed Deposit actually ran/remained open. Additionally, if the Fixed Deposit is closed prematurely within 7 days from the booking date, zero interest is payable under RBI regulations.",
     "grounded": true,
     "sources": [
       {
@@ -56,7 +56,7 @@
   "Above what yearly interest is TDS deducted on deposits?": {
     "correct": true,
     "cited": true,
-    "answer": "TDS is deducted at 10% if the total annual interest income across all deposits exceeds ₹40,000 in a financial year (₹50,000 for senior citizens).",
+    "answer": "TDS is deducted at 10% if the total annual interest income across all deposits exceeds ₹40,000 in a financial year (₹50,000 for senior citizens). Additionally, if a valid PAN is not linked to the customer account, TDS is statutorily deducted at 20%.",
     "grounded": true,
     "sources": [
       {
@@ -70,7 +70,7 @@
   "What is the smallest SIP I can start?": {
     "correct": true,
     "cited": true,
-    "answer": "You can start a Mutual Fund Systematic Investment Plan (SIP) with as low as ₹100 per month.",
+    "answer": "You can start a Mutual Fund Systematic Investment Plan (SIP) with as low as ₹100 per month with 0% distributor commission.",
     "grounded": true,
     "sources": [
       {
@@ -176,7 +176,7 @@
   "What is the annual fee of the Neo credit card?": {
     "correct": true,
     "cited": true,
-    "answer": "The FinBase Neo Credit Card is Lifetime Free with a joining and annual fee of ₹0 (zero joining fee, zero annual fee forever).",
+    "answer": "The FinBase Neo Credit Card is Lifetime Free with zero joining and zero annual/renewal fees forever.",
     "grounded": true,
     "sources": [
       {
@@ -242,7 +242,7 @@
   "How is the minimum amount due calculated on a credit card?": {
     "correct": true,
     "cited": true,
-    "answer": "The Minimum Amount Due (MAD) is calculated as 5% of the total outstanding balance or ₹250 (whichever is greater), plus all applicable taxes, EMI installments, and past overdue amounts (or overdue amounts from prior cycles).",
+    "answer": "The Minimum Amount Due (MAD) is calculated as 5% of the total outstanding balance, or ₹250 (whichever is greater), plus all applicable taxes, EMI installments, and overdue amounts from prior cycles.",
     "grounded": true,
     "sources": [
       {
@@ -262,7 +262,7 @@
   "Do I need to keep a minimum balance in the savings account?": {
     "correct": true,
     "cited": true,
-    "answer": "No, the FinBase Digital Savings Account operates on a 100% zero-balance structure with no Minimum Average Balance (MAB) requirement and zero penalty fees or account maintenance charges for maintaining a low or zero balance.",
+    "answer": "No, the FinBase Digital Savings Account is a 100% zero-balance account with no Minimum Average Balance (MAB) requirement and zero penalty for maintaining a zero balance.",
     "grounded": true,
     "sources": [
       {
@@ -282,7 +282,7 @@
   "What savings interest do I earn on balances up to one lakh?": {
     "correct": true,
     "cited": true,
-    "answer": "Balances up to ₹1,00,000 earn 3.50% p.a., calculated on the daily ledger closing balance. Interest is calculated on daily end-of-day balances and credited quarterly on March 31, June 30, September 30, and December 31.",
+    "answer": "Balances up to ₹1,00,000 earn 3.50% p.a., calculated on the daily ledger closing balance.",
     "grounded": true,
     "sources": [
       {
@@ -296,19 +296,13 @@
         "section": "Section 2: Tiered Savings Account Interest Rate Slabs",
         "page_start": 1,
         "page_end": 2
-      },
-      {
-        "document": "sample_4.pdf",
-        "section": "Section 23: Digital Savings Account FAQ Directory (Items 1 - 100)",
-        "page_start": 10,
-        "page_end": 10
       }
     ]
   },
   "How many free ATM withdrawals do I get at partner ATMs?": {
     "correct": true,
     "cited": true,
-    "answer": "You receive 5 free cash withdrawals per calendar month at FinBase partner ATMs.",
+    "answer": "You get 5 free cash withdrawals per calendar month at FinBase partner ATMs.",
     "grounded": true,
     "sources": [
       {
@@ -334,7 +328,7 @@
   "What is the minimum salary needed for a personal loan?": {
     "correct": true,
     "cited": true,
-    "answer": "Salaried applicants must have a minimum net monthly in-hand salary of ₹25,000 credited directly to their bank account via bank transfer (IMPS/NEFT/RTGS). Cash or bearer cheque salary disbursements are strictly inadmissible.",
+    "answer": "Salaried applicants must have a minimum net monthly in-hand salary of ₹25,000 credited directly to their bank account (via bank transfer such as IMPS/NEFT/RTGS; cash or bearer cheque salary disbursements are strictly inadmissible).",
     "grounded": true,
     "sources": [
       {
@@ -354,7 +348,7 @@
   "What is the processing fee on a personal loan?": {
     "correct": true,
     "cited": true,
-    "answer": "The processing fee is 1.5% of the sanctioned loan amount (or gross sanctioned loan amount), subject to a minimum of ₹1,000 and a maximum of ₹15,000, plus 18% GST which is applicable over and above the processing fee. For retail borrowers under loan tier code PL-03, it applies under Section 4.2, with any deviation requiring approval from the Risk Level 2 Underwriting Manager.",
+    "answer": "The processing fee is 1.5% of the sanctioned loan amount (or gross sanctioned loan amount) plus 18% GST, subject to a minimum of ₹1,000 and a maximum of ₹15,000. The GST is applicable over and above the processing fee and is deducted upfront from the disbursed proceeds. The fee is non-refundable. For retail borrowers under loan tier code PL-03, it is applicable under Clause PL-REG-010.",
     "grounded": true,
     "sources": [
       {
@@ -380,7 +374,7 @@
   "What is charged if my EMI mandate bounces?": {
     "correct": true,
     "cited": true,
-    "answer": "An EMI mandate bounce attracts a bounce charge of ₹500 + 18% GST per bounce occurrence, along with penal interest of 2% per month (24% per annum) calculated on the overdue EMI amount from the due date to the actual realization date.",
+    "answer": "An EMI mandate bounce attracts a bounce charge of ₹500 + 18% GST per bounce occurrence, along with penal interest of 2% per month (24% per annum) calculated on the overdue EMI amount from the due date to the actual realization date until paid.",
     "grounded": true,
     "sources": [
       {
@@ -406,7 +400,7 @@
   "What do I pay to close my personal loan after 18 months?": {
     "correct": true,
     "cited": true,
-    "answer": "If you close your personal loan in 18 months (prior to completing 24 months), the applicable foreclosure charge is 3% of the outstanding principal balance plus 18% GST.",
+    "answer": "If you close your personal loan after 18 months (prior to completing 24 months), the applicable foreclosure charge is 3% of the outstanding principal balance plus 18% GST. This applies to retail borrowers under loan tier code PL-02.",
     "grounded": true,
     "sources": [
       {
@@ -432,7 +426,7 @@
   "Which documents are accepted for KYC?": {
     "correct": true,
     "cited": true,
-    "answer": "FinBase accepts 5 Officially Valid Documents (OVDs) for identity and address verification: 1. Aadhaar Card (Via UIDAI DigiLocker OTP or masked paper e-Aadhaar), 2. PAN Card (Mandatory for credit cards, personal loans, and deposits exceeding ₹50,000), 3. Indian Passport (Must be valid and unexpired), 4. Driving License (Smart card or verifiable DigiLocker document), and 5. Voter ID Card (Issued by the Election Commission of India).",
+    "answer": "FinBase accepts 5 Officially Valid Documents (OVD) for identity and address verification: 1. Aadhaar Card (Via UIDAI DigiLocker OTP or masked paper e-Aadhaar). 2. PAN Card (Mandatory for credit cards, personal loans, and deposits exceeding ₹50,000). 3. Indian Passport (Must be valid and unexpired). 4. Driving License (Smart card or verifiable DigiLocker document). 5. Voter ID Card (Issued by the Election Commission of India).",
     "grounded": true,
     "sources": [
       {
@@ -452,7 +446,7 @@
   "When are Video KYC agents available?": {
     "correct": true,
     "cited": true,
-    "answer": "Video KYC agents are available Monday through Saturday from 9:00 AM to 8:00 PM IST (excluding national holidays).",
+    "answer": "Video KYC agents are available Monday through Saturday from 9:00 AM to 8:00 PM IST (excluding/closed on national holidays).",
     "grounded": true,
     "sources": [
       {
@@ -472,7 +466,7 @@
   "After how long does an account become dormant?": {
     "correct": true,
     "cited": true,
-    "answer": "An account automatically transitions to Dormant status if no customer-initiated financial transactions occur for 24 continuous months.",
+    "answer": "An account automatically transitions to Dormant status if no customer transactions occur for 24 continuous months.",
     "grounded": true,
     "sources": [
       {
@@ -492,7 +486,7 @@
   "Within how many days must I report fraud to pay nothing?": {
     "correct": true,
     "cited": true,
-    "answer": "Customers have Zero Liability (100% refund) if third-party electronic fraud is reported within 3 calendar days of receiving the transaction alert. Zero Liability also applies when unauthorized fraud occurs due to contributory negligence, fraud, or deficiency on the part of FinBase.",
+    "answer": "You must report third-party electronic fraud within 3 calendar days of receiving the transaction alert to have Zero Liability (100% refund).",
     "grounded": true,
     "sources": [
       {
