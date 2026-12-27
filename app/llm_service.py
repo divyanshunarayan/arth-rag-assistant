@@ -21,7 +21,10 @@ NOT_FOUND = (
     "I couldn't find that information in the FinBase knowledge base. "
     "Please contact FinBase customer support."
 )
-
+GREETING = re.compile(
+    r"^\W*(hi|hello|hey|good (morning|afternoon|evening)|thanks|thank you|ok(ay)?|bye)\W*$",
+    re.IGNORECASE,
+)
 ANSWER_RULES = f"""You are FinBase's customer support assistant.
 Answer using ONLY the numbered context passages.
 - Never use outside knowledge or guess. Copy amounts, rates and conditions exactly.
@@ -75,6 +78,13 @@ class Assistant:
         )
 
     def ask(self, question, history=None):
+        if GREETING.match(question):
+            return {
+                "answer": "Hello! Ask me about FinBase deposits, UPI, cards, "
+                          "savings, loans or KYC.",
+                "grounded": True,
+                "sources": [],
+            }
         query = self.standalone_question(question, history or [])
         hits = self.retriever.search(query)
         context = "\n\n".join(
