@@ -8,3 +8,5 @@ __pycache__/
 .vscode/
 vector_store/
 data/processed/
+
+model_cache/

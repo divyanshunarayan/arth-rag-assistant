@@ -25,7 +25,7 @@ def is_relevant(chunk, item):
 
 
 def vector_only(r, question, k):
-    vector = r.model.encode([expand(question)], normalize_embeddings=True).tolist()
+    vector = r.model.encode([expand(question)]).tolist()
     ids = r.collection.query(query_embeddings=vector, n_results=k)["ids"][0]
     return [r.chunks[i] for i in ids]
 

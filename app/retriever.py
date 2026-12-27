@@ -2,9 +2,9 @@ import re
 
 import chromadb
 from rank_bm25 import BM25Okapi
-from sentence_transformers import SentenceTransformer
+from embedder import Embedder
 
-from build_index import COLLECTION, DB_PATH, MODEL_NAME
+from build_index import COLLECTION, DB_PATH
 
 
 STOPWORDS = set(
@@ -33,7 +33,7 @@ def tokenize(text):
 
 class Retriever:
     def __init__(self):
-        self.model = SentenceTransformer(MODEL_NAME)
+        self.model = Embedder()
         client = chromadb.PersistentClient(path=str(DB_PATH))
         self.collection = client.get_collection(COLLECTION)
         data = self.collection.get(include=["documents", "metadatas"])
@@ -46,7 +46,7 @@ class Retriever:
 
     def search(self, question, top_k=6, candidates=20):
         # 1. Meaning-based search
-        vector = self.model.encode([expand(question)], normalize_embeddings=True).tolist()
+        vector = self.model.encode([expand(question)]).tolist()
         result = self.collection.query(query_embeddings=vector, n_results=candidates)
         vector_ids = result["ids"][0]
         distances = dict(zip(vector_ids, result["distances"][0]))

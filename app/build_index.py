@@ -2,13 +2,12 @@ import json
 from pathlib import Path
 
 import chromadb
-from sentence_transformers import SentenceTransformer
+from embedder import Embedder
 
 ROOT = Path(__file__).resolve().parent.parent
 CHUNKS_FILE = ROOT / "data" / "processed" / "chunks.json"
 DB_PATH = ROOT / "vector_store"
 COLLECTION = "finbase"
-MODEL_NAME = "all-MiniLM-L6-v2"
 
 
 def build_index(model):
@@ -23,7 +22,7 @@ def build_index(model):
     )
 
     texts = [c["text"] for c in chunks]
-    vectors = model.encode(texts, normalize_embeddings=True, show_progress_bar=True)
+    vectors = model.encode(texts)
 
     collection.add(
         ids=[c["id"] for c in chunks],
@@ -37,7 +36,7 @@ def build_index(model):
 
 
 def search(collection, model, question, top_k=4):
-    vector = model.encode([question], normalize_embeddings=True).tolist()
+    vector = model.encode([question]).tolist()
     result = collection.query(query_embeddings=vector, n_results=top_k)
 
     print(f"\nQ: {question}")
@@ -47,7 +46,7 @@ def search(collection, model, question, top_k=4):
 
 
 def main():
-    model = SentenceTransformer(MODEL_NAME)
+    model = Embedder()
     collection = build_index(model)
 
     for question in [
