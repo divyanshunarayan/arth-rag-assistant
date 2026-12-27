@@ -22,7 +22,7 @@ flowchart TD
   subgraph Ingestion[Ingestion, run at build time]
     A[6 PDFs] --> B[PyMuPDF extraction and cleaning]
     B --> C[Section and FAQ chunking]
-    C --> D[MiniLM embeddings]
+    C --> D[MiniLM embeddings on ONNX Runtime]
     D --> E[(ChromaDB)]
   end
   subgraph Query[Each question]
@@ -50,6 +50,8 @@ flowchart TD
 | Hosting | Render |
 
 ## Pipeline
+
+**Embeddings.** Chunks and questions are embedded with all-MiniLM-L6-v2, run on ONNX Runtime through ChromaDB instead of Sentence Transformers. This avoids loading PyTorch, so the app runs on a free 512 MB server.
 
 **Extraction.** The PDFs show a black square in place of the rupee symbol, which extracts as the letter `I`. It is converted to `₹` only when drawn in the ZapfDingbats font, so real text is untouched. Table rows are kept together.
 
